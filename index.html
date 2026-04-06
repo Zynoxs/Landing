@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jefferson Nascimento — Front-end Developer. Projetos open source, xadrez e código.">
+  <meta property="og:title" content="Jefferson (Zynoxs) — Front-end Developer">
+  <meta property="og:description" content="Desenvolvedor Front-end desde 2024. Apaixonado por open source, xadrez e vinho.">
+  <title>Jefferson (Zynoxs) — Front-end Developer</title>
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/78773386?v=4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #030711;
+      --bg-card: #0b1120;
+      --bg-card-hover: #0f1729;
+      --text: #e2e8f0;
+      --text-muted: #64748b;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.15);
+      --accent2: #8b5cf6;
+      --border: #1e293b;
+      --gradient: linear-gradient(135deg, var(--accent), var(--accent2));
+    }
+    html.light {
+      --bg: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent-glow: rgba(59, 130, 246, 0.08);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background 0.3s, color 0.3s;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .bg-grid {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(59,130,246,0.06) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(139,92,246,0.06) 0%, transparent 50%),
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      opacity: 0.4;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(3,7,17,0.85); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .container { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .nav-brand {
+      display: flex; align-items: center; gap: 12px;
+      color: var(--text); font-weight: 700; font-size: 1.1rem;
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .nav-brand:hover { opacity: 0.8; }
+    .nav-brand img { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover; }
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted); text-decoration: none; font-size: 0.9rem;
+      font-weight: 500; transition: color 0.2s; position: relative;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px; background: var(--accent); transition: width 0.3s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    #theme-toggle {
+      background: none; border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px; cursor: pointer; color: var(--text);
+      display: flex; align-items: center; transition: border-color 0.2s;
+    }
+    #theme-toggle:hover { border-color: var(--accent); }
+    #theme-toggle svg { width: 18px; height: 18px; }
+    .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 64px; }
+    .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; width: 100%; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px; border-radius: 100px;
+      background: var(--accent-glow); border: 1px solid var(--accent);
+      font-size: 0.8rem; color: var(--accent); font-weight: 600; margin-bottom: 20px;
+    }
+    .hero-badge .dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.4; transform:scale(0.8); } }
+    .hero h1 { font-size: 3.2rem; font-weight: 800; line-height: 1.1; margin-bottom: 8px; }
+    .hero h1 .gradient {
+      background: var(--gradient); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-sub { font-size: 1.15rem; color: var(--text-muted); margin: 16px 0 32px; max-width: 480px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; border-radius: 10px; font-size: 0.95rem;
+      font-weight: 600; text-decoration: none; cursor: pointer;
+      border: none; transition: all 0.2s;
+    }
+    .btn-primary { background: var(--gradient); color: #fff; box-shadow: 0 4px 20px rgba(59,130,246,0.3); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(59,130,246,0.4); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); background: var(--accent-glow); }
+    .code-block {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; width: 100%; max-width: 420px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+      line-height: 1.8; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .code-block .line { display: flex; gap: 8px; }
+    .code-block .line-num { color: var(--text-muted); min-width: 24px; user-select: none; }
+    .code-block .key { color: var(--accent2); }
+    .code-block .str { color: #22c55e; }
+    .code-block .bool { color: #f59e0b; }
+    .code-block .comment { color: var(--text-muted); font-style: italic; }
+    section { padding: 100px 0; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; font-weight: 600; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px;
+    }
+    .section-label::before { content: ''; width: 24px; height: 2px; background: var(--accent); }
+    .section-title { font-size: 2.2rem; font-weight: 800; margin-bottom: 16px; }
+    .section-desc { color: var(--text-muted); max-width: 560px; font-size: 1.05rem; margin-bottom: 48px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .about-text p { color: var(--text-muted); margin-bottom: 16px; font-size: 1.05rem; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .stat-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px; text-align: center;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .stat-card:hover { border-color: var(--accent); background: var(--bg-card-hover); }
+    .stat-num {
+      font-size: 2rem; font-weight: 800; background: var(--gradient);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .stat-label { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; }
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .skill-item {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .skill-item:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .skill-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .skill-name { font-weight: 600; font-size: 0.95rem; }
+    .skill-pct { font-size: 0.8rem; color: var(--accent); font-weight: 700; }
+    .skill-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .skill-fill { height: 100%; border-radius: 2px; background: var(--gradient); }
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .project-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px;
+      transition: all 0.3s; position: relative; overflow: hidden;
+      text-decoration: none; color: inherit; display: block;
+    }
+    .project-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: var(--gradient);
+      transform: scaleX(0); transform-origin: left; transition: transform 0.4s;
+    }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.2); }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .project-tag {
+      padding: 4px 10px; border-radius: 6px; font-size: 0.7rem;
+      font-weight: 600; background: var(--accent-glow); color: var(--accent);
+      border: 1px solid rgba(59,130,246,0.2);
+    }
+    .project-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+    .project-desc { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .project-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--accent); font-weight: 600; font-size: 0.9rem;
+      transition: gap 0.2s;
+    }
+    .project-card:hover .project-link { gap: 10px; }
+    .contact-section { text-align: center; }
+    .section-desc { text-align: center; }
+    .social-grid { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .social-link {
+      display: flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      color: var(--text); text-decoration: none;
+      font-weight: 500; font-size: 0.9rem; transition: all 0.2s;
+    }
+    .social-link:hover { border-color: var(--accent); background: var(--bg-card-hover); transform: translateY(-2px); }
+    .social-link svg { width: 20px; height: 20px; fill: currentColor; }
+    footer { text-align: center; padding: 32px 24px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--text-muted); }
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 32px; text-align: center; padding: 40px 0; }
+      .hero h1 { font-size: 2.4rem; }
+      .hero-sub { margin-left: auto; margin-right: auto; }
+      .hero-btns { justify-content: center; }
+      .hero-visual { order: -1; }
+      .about-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 16px; }
+      section { padding: 60px 0; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 2rem; }
+    }
+    @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+    .fade-in { animation: fadeInUp 0.6s ease-out both; }
+    .fd1 { animation-delay: 0.1s; }
+    .fd2 { animation-delay: 0.2s; }
+    .fd3 { animation-delay: 0.3s; }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <nav>
+    <div class="container">
+      <a href="#" class="nav-brand">
+        <img src="https://avatars.githubusercontent.com/u/78773386?v=4" alt="Zynoxs" width="36" height="36" loading="lazy">
+        Zynoxs
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">Sobre</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projetos</a></li>
+        <li><a href="#contact">Contato</a></li>
+        <li>
+          <button id="theme-toggle" type="button" aria-label="Alternar tema">
+            <svg id="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline">
+              <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="3"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg id="moon-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div>
+          <div class="hero-badge fade-in">
+            <span class="dot"></span>
+            Disponível para projetos
+          </div>
+          <h1 class="fade-in fd1">
+            Olá, eu sou<br>
+            <span class="gradient">Jefferson Nascimento</span>
+          </h1>
+          <p class="hero-sub fade-in fd2">
+            Desenvolvedor Front-end desde 2024. Apaixonado por open source, xadrez, vinho e criar experiências web que fazem a diferença.
+          </p>
+          <div class="hero-btns fade-in fd3">
+            <a href="#projects" class="btn btn-primary">
+              Ver projetos
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#contact" class="btn btn-outline">Contato</a>
+          </div>
+        </div>
+        <div class="hero-visual fade-in fd3">
+          <div class="code-block">
+            <div class="line"><span class="line-num">01</span><span class="comment">// about-me.js</span></div>
+            <div class="line"><span class="line-num">02</span><span class="key">const</span> dev = {</div>
+            <div class="line"><span class="line-num">03</span>&nbsp;&nbsp;name: <span class="str">"Jefferson"</span>,</div>
+            <div class="line"><span class="line-num">04</span>&nbsp;&nbsp;role: <span class="str">"Front-end Dev"</span>,</div>
+            <div class="line"><span class="line-num">05</span>&nbsp;&nbsp;since: <span class="str">2024</span>,</div>
+            <div class="line"><span class="line-num">06</span>&nbsp;&nbsp;openSource: <span class="bool">true</span>,</div>
+            <div class="line"><span class="line-num">07</span>&nbsp;&nbsp;passions: [</div>
+            <div class="line"><span class="line-num">08</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"chess"</span>,</div>
+            <div class="line"><span class="line-num">09</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"wine"</span>,</div>
+            <div class="line"><span class="line-num">10</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"music"</span>,</div>
+            <div class="line"><span class="line-num">11</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"code"</span></div>
+            <div class="line"><span class="line-num">12</span>&nbsp;&nbsp;]</div>
+            <div class="line"><span class="line-num">13</span>};</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="section-label">Sobre</div>
+          <h2 class="section-title">Quem sou eu</h2>
+          <div class="about-text">
+            <p>Meu nome é Jefferson Nascimento. Trabalho como Desenvolvedor Front-end desde 2024 e sou apaixonado por projetos open source.</p>
+            <p>Acredito que a disseminação de conhecimento e boas ideias inspira e melhora o mundo. Tenho um canal no YouTube com conteúdos em vídeo.</p>
+            <p>Sou fanático por Xadrez, gosto de vinho e música — especialmente os dois juntos. No tempo livre curto filmes, séries e eventualmente ler livros e filosofar sobre a vida.</p>
+          </div>
+        </div>
+        <div class="about-stats">
+          <div class="stat-card"><div class="stat-num">2024+</div><div class="stat-label">Anos de experiência</div></div>
+          <div class="stat-card"><div class="stat-num">7+</div><div class="stat-label">Projetos criados</div></div>
+          <div class="stat-card"><div class="stat-num">XD</div><div class="stat-label">Partidas de xadrez</div></div>
+          <div class="stat-card"><div class="stat-num">79%</div><div class="stat-label">Open source</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" style="background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="section-label">Skills</div>
+      <h2 class="section-title">Tecnologias</h2>
+      <p class="section-desc">Ferramentas e tecnologias que uso no dia a dia.</p>
+      <div class="skills-grid">
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">HTML / CSS</span><span class="skill-pct">95%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">JavaScript / TypeScript</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">React</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Astro</span><span class="skill-pct">88%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Tailwind CSS</span><span class="skill-pct">92%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Git / GitHub</span><span class="skill-pct">88%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-label">Projetos</div>
+      <h2 class="section-title">O que já construí</h2>
+      <p class="section-desc">Alguns dos projetos e experiências que desenvolvi ao longo do tempo.</p>
+      <div class="projects-grid">
+        <a href="https://discord.gg/bXJgKMNTAq" target="_blank" rel="noopener noreferrer" class="project-card">
+          <div class="project-tags"><span class="project-tag">App</span><span class="project-tag">Música</span><span class="project-tag">Mobile UI</span></div>
+          <h3 class="project-title">MyMusic App</h3>
+          <p class="project-desc">Aplicativo de música simples e elegante para organizar e reproduzir suas músicas favoritas.</p>
+          <span class="project-link">Ver projeto <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a href="https://arcyless.net" target="_blank" rel="noopener noreferrer" class="project-card">
+          <div class="project-tags"><span class="project-tag">Plug-ins</span><span class="project-tag">Host</span><span class="project-tag">Java</span></div>
+          <h3 class="project-title">Arcyless Survival</h3>
+          <p class="project-desc">Servidor de Minecraft focado em sobrevivência e construção com comunidade ativa e amigável.</p>
+          <span class="project-link">Ver projeto <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a href="https://github.com/Zynoxs" target="_blank" rel="noopener noreferrer" class="project-card">
+          <div class="project-tags"><span class="project-tag">Capacitor</span><span class="project-tag">Python</span><span class="project-tag">TypeScript</span></div>
+          <h3 class="project-title">NPOR-Nota-final</h3>
+          <p class="project-desc">Sistema conversacional de notas em beta criado para gerenciar notas dos alunos NPOR - EB</p>
+          <span class="project-link">Ver projeto <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a href="#" class="project-card">
+          <div class="project-tags"><span class="project-tag">Website</span><span class="project-tag">Comunidade</span><span class="project-tag">Front-end</span></div>
+          <h3 class="project-title">Arcyless Hub</h3>
+          <p class="project-desc">Site oficial da comunidade Arcyless — Scripts e plug-ins free .</p>
+          <span class="project-link">Ver projeto <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="section-label">Contato</div>
+      <h2 class="section-title">Vamos conversar?</h2>
+      <p class="section-desc">Estou em alguma dessas plataformas!</p>
+      <div class="social-grid">
+        <a href="https://github.com/Zynoxs" target="_blank" rel="noopener noreferrer" class="social-link">
+          <svg viewBox="0 0 24 24"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.95 3.2 9.15 7.63 10.63.56.1.77-.24.77-.54 0-.27-.01-1.17-.01-2.12-3.1.67-3.76-.75-3.99-1.44-.13-.36-.7-1.44-1.2-1.73-.41-.23-1-.8-.01-.82.93-.02 1.6.86 1.82 1.22 1.06 1.82 2.75 1.3 3.42.99.1-.78.41-1.3.75-1.6-2.78-.32-5.7-1.39-5.7-6.18 0-1.36.49-2.47 1.29-3.34-.13-.32-.56-1.61.12-3.35 0 0 1.05-.34 3.45 1.28A11.9 11.9 0 0112 6.8c1.06.005 2.13.144 3.13.423 2.39-1.62 3.44-1.28 3.44-1.28.68 1.74.25 3.03.12 3.35.8.87 1.29 1.98 1.29 3.34 0 4.8-2.92 5.86-5.7 6.18.42.36.8 1.08.8 2.17 0 1.57-.01 2.84-.01 3.23 0 .3.2.65.78.54C19.05 20.9 22.25 16.7 22.25 11.75 22.25 5.48 17.27.5 12 .5z"/></svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/jeffersonzeny/" target="_blank" rel="noopener noreferrer" class="social-link">
+          <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://www.youtube.com/@ZynoxsR" target="_blank" rel="noopener noreferrer" class="social-link">
+          <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          YouTube
+        </a>
+        <a href="https://discord.gg/vqvzDftA4h" target="_blank" rel="noopener noreferrer" class="social-link">
+          <svg viewBox="0 0 245 240"><path d="M104.4 104.2c-5.7 0-10.3 4.9-10.3 11 0 6 4.6 11 10.3 11 5.7 0 10.3-4.9 10.3-11 0-6.1-4.6-11-10.3-11zm36.2 0c-5.7 0-10.3 4.9-10.3 11 0 6 4.6 11 10.3 11 5.7 0 10.3-4.9 10.3-11 0-6.1-4.6-11-10.3-11zM189.5 20H55.4C35.1 20 19 36.1 19 56.4v127.2c0 20.3 16.1 36.4 36.4 36.4h104.6l-4.9-17 11.9 10.9 11.2 10.2 20-18.4c15.6-1.1 27.7-14.2 27.7-29.9V56.4C210.2 36.1 194.1 20 173.8 20z"/></svg>
+          Discord
+        </a>
+        <a href="https://www.instagram.com/jeffersonzgn/" target="_blank" rel="noopener noreferrer" class="social-link">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> Jefferson Nascimento — Zynoxs.</footer>
+
+  <script>
+    const saved = localStorage.getItem('theme') || 'dark';
+    if (saved === 'light') document.documentElement.classList.add('light');
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isLight = html.classList.contains('light');
+      html.classList.toggle('light');
+      localStorage.setItem('theme', isLight ? 'dark' : 'light');
+      updateIcons();
+    }
+    function updateIcons() {
+      const isLight = document.documentElement.classList.contains('light');
+      const sun = document.getElementById('sun-icon');
+      const moon = document.getElementById('moon-icon');
+      if (sun) sun.style.display = isLight ? 'none' : 'inline';
+      if (moon) moon.style.display = isLight ? 'inline' : 'none';
+    }
+    document.addEventListener('DOMContentLoaded', updateIcons);
+    document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+  </script>
+</body>
+</html>
